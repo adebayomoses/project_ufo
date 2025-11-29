@@ -1,0 +1,211 @@
+\documentclass[xcolor=dvipsnames, compress, t]{beamer}
+
+\usetheme{Boadilla}
+\usecolortheme[named=MidnightBlue]{structure}
+\usepackage[english]{babel}
+\usepackage{color}
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{stmaryrd}
+\usepackage{etoolbox}
+\usepackage{multicol}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+
+\usepackage{dsfont}
+\usepackage{etoolbox}
+\usepackage{accents}
+\usepackage{sgame}
+\usepackage{epstopdf}
+\usepackage{wrapfig}
+\usepackage{tabto}
+\usepackage{adjustbox}
+
+\definecolor{NIURed}{RGB}{153,0,0}
+\setbeamercolor{author in head/foot}{fg=white,bg=NIURed}
+\setbeamercolor{title in head/foot}{fg=white,bg=NIURed}
+\setbeamercolor{date in head/foot}{fg=white,bg=NIURed}
+\setbeamercolor{title}{fg=NIURed}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamercolor{subtitle}{fg=NIURed!80!black}
+
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[opacity=0.1] at (current page.center) {\includegraphics[width=0.7\paperwidth]{niu logo.png}};
+  \end{tikzpicture}%
+}
+
+\setbeamertemplate{theorems}[numbered]
+\undef{\lemma}
+\newtheorem{lemma}{\translate{Lemma}} %gives own numbered lemmas
+\newtheorem{prop}{Proposition}
+\newtheorem{defin}{Definition}
+\newenvironment{sketch}[1][Sketch of Proof.]{ \begin{trivlist} \item[\hskip \labelsep {\bfseries #1}]}{\end{trivlist}}
+
+
+%%Special Commands
+\newcommand\munderbar[1]{%
+  \underaccent{\bar}{#1}}
+
+\newcommand{\der}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+
+\newcommand{\vs}{\vspace{\baselineskip}}
+\newcommand{\vf}{\vspace{5pt}}
+\newcommand{\draw}{{\color{Plum} \bf Drawing.}} 
+	%use this if there is a drawing that you can't include
+\newcommand{\wts}[1]{{\color{Orchid} \textbf{\underline{WTS}:}  #1}} 
+	%use this for what to show!
+
+\setbeamertemplate{navigation symbols}{} 
+\setbeamertemplate{enumerate items}[default]
+
+%%Don't change things above this%%
+
+%%%%%%%%%%%%%%%%%%
+
+\title[\insertframenumber/\inserttotalframenumber]{UFO Sighting Project Analysis (2024--2025)}
+
+\subtitle{Assigned years of analysis: 2024--2025}
+
+\author{Moses Adebayo}
+\institute[NIU]{\vspace{-10pt} \large Northern Illinois University}
+\date{November 26, 2025}
+
+\renewcommand{\thedefin}{4.\Alph{defin}} %ended on 4.C
+\setcounter{defin}{3}
+
+\renewcommand{\thetheorem}{4.\arabic{theorem}} %ended on 4.2
+\setcounter{theorem}{2}
+
+\renewcommand{\thelemma}{4.\roman{lemma}}
+\setcounter{lemma}{0}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Data Overview: Years \& Context}
+\begin{itemize}
+\item \textbf{Assigned window (2024--2025):} NASA ramping Artemis II, SpaceX continuing Starship flights, and aerospace firms racing toward hypersonic surveillance.
+\item \textbf{Major aerospace news:} NOAA’s updated UAP task force updates, SpaceX commercial missions, and expanded FAA/Defense airspace monitoring for anomalous drone/UAP reports.
+\item \textbf{Why it matters:} heighted attention to near-Earth sightings and aerospace activity make these years rich for correlating public reports with official aerospace operations.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Patterns, Hotspots, & Visual Context}
+\begin{itemize}
+\item \textbf{Temporal pattern}: summer months and clear-weather weekends dominate sighting frequency.
+\item \textbf{Spatial clusters}: metropolitan corridors (Chicago, Cincinnati, I-95) align with high-pop density and known aerospace routes.
+\item \textbf{Visual cue}: time-series density highlights frequency pulses that match major news spikes and policy attention.
+\end{itemize}
+\begin{figure}
+\centering
+\includegraphics[width=0.75\textwidth]{output/graph1.png}
+\caption*{Frequency density visualization from the 2024--2025 UFO data.}
+\end{figure}
+\end{frame}
+
+\begin{frame}[t]{2024 Sightings Map (EPS)}
+\begin{itemize}
+\item Points sized by reported duration and colored by confidence level; axes show latitude/longitude grid labels.
+\item Exported from R via `ggplot2`/`sf` and saved as `output/graph1.eps` for print resolution.
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{output/graph1_dot.eps}
+\caption*{2024 sightings with labeled hotspots along Chicago and Louisiana corridors.}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{2025 Sightings Map (EPS)}
+\begin{itemize}
+\item Maintains the same projection to allow direct year-by-year comparison.
+\item Labelled markers show new reporting clusters near the I-95 corridor and Gulf Coast.
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{output/graph2_dot.eps}
+\caption*{2025 map exported as EPS; legend clarifies marker size/color for duration and confidence.}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{Combined 2024–2025 Footprints}
+\begin{itemize}
+\item Side-by-side EPS panels emphasize shifts in hotspot density.
+\item The shared legend ensures each map is labelled consistently.
+\end{itemize}
+\begin{center}
+\begin{minipage}{0.45\linewidth}
+\includegraphics[width=\linewidth]{output/graph1_dot.eps}
+\caption*{2024}
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}
+\includegraphics[width=\linewidth]{output/graph2_dot.eps}
+\caption*{2025}
+\end{minipage}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{Change Map: 2024 vs 2025 (EPS)}
+\begin{itemize}
+\item This map should show the deltas between the two years (markers that appear, disappear, or intensify).
+\item Replace the placeholder below with your dedicated change map exported from R as EPS to keep the visual consistent.
+\end{itemize}
+\begin{center}
+\includegraphics[width=0.85\textwidth]{output/graph2_dot.eps}
+\caption*{Placeholder change map (current EPS); swap out for the actual difference map you export from R.}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{Regression Equation}
+\begin{itemize}
+\item Main model predicts yearly sighting counts as a function of demographic controls.
+\end{itemize}
+\[
+\text{Sightings}_i = \beta_0 + \beta_1 \text{PopDensity}_i + \beta_2 \text{PctMale}_i + \beta_3 \text{AvgAge}_i + \beta_4 \text{AirTraffic}_i + \epsilon_i
+\]
+\end{frame}
+
+\begin{frame}[t]{Regression Results}
+\begin{itemize}
+\item Regression table below shows which demographic factors correlate with higher reporting rates.
+\item Thester estimates, standard errors, and p-values come from your R `stargazer` export.
+\end{itemize}
+\begin{center}
+{\footnotesize
+\input{output/Table2_Regression.tex}
+}
+\end{center}
+\end{frame}
+
+\begin{frame}[t]{Regression Interpretation}
+\begin{itemize}
+\item Population density and air traffic coefficients highlight corridors where reporting spikes could coincide with aerospace activity.
+\item Age and gender effects may reflect reporting biases or actual prevalence differences across observer groups.
+\item Use these findings to guide where to look deeper, e.g., allocate monitoring resources near the significant covariates.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Summary Table (2024--2025)}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[white, opacity=0.88] ([xshift=-5.5cm,yshift=-3.5cm]current page.center) rectangle ([xshift=5.5cm,yshift=3.5cm]current page.center);
+\end{tikzpicture}
+\begin{center}
+\textbf{Summary Statistics (2024--2025)}
+\end{center}
+\begin{itemize}
+\item Central tendencies and dispersions for sightings, durations, altitude estimates, and witness certainty levels.
+\item Table produced in R (Stargazer output) summarizing the dataset for this analysis period.
+\end{itemize}
+\begin{center}
+{\scriptsize
+\begin{adjustbox}{max width=0.95\textwidth, max height=0.62\textheight}
+    \input{output/Table1_Summary.tex}
+\end{adjustbox}
+}
+\end{center}
+\end{frame}
+
+\end{document}
+
